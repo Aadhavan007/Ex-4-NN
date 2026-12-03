@@ -1,8 +1,8 @@
 
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>M AADHAVAN NAGARAJAN</H3>
+<H3>212225040001</H3>
 <H3>EX. NO.4</H3>
-<H3>DATE:</H3>
+<H3>DATE:03/12/2026</H3>
 <H1 ALIGN =CENTER>Implementation of MLP with Backpropagation for Multiclassification</H1>
 <H3>Aim:</H3>
 To implement a Multilayer Perceptron for Multi classification
@@ -116,9 +116,81 @@ Normalize our dataset.
 
 <H3>Program:</H3> 
 
-Insert your code here
+```
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.neural_network import MLPClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+
+columns = [
+    'Area', 'Perimeter', 'MajorAxisLength', 'MinorAxisLength',
+    'AspectRation', 'Eccentricity', 'ConvexArea', 'EquivDiameter',
+    'Extent', 'Solidity', 'roundness', 'Compactness',
+    'ShapeFactor1', 'ShapeFactor2', 'ShapeFactor3',
+    'ShapeFactor4', 'Class'
+]
+
+data = pd.read_csv("DryBean.csv", names=columns, header=0)
+
+print("First 5 Rows:")
+print(data.head())
+
+
+X = data.iloc[:, :4]
+y = data.iloc[:, -1]
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+
+model = MLPClassifier(
+    hidden_layer_sizes=(100, 50),
+    activation='relu',
+    max_iter=100,
+    random_state=42
+)
+
+
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+
+print("\nAccuracy:")
+print(accuracy_score(y_test, y_pred))
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+
+plt.plot(model.loss_curve_)
+plt.title("MLP Model Loss Convergence")
+plt.xlabel("Number of Iterations")
+plt.ylabel("Training Loss")
+plt.show()
+
+```
 
 <H3>Output:</H3>
+<img width="1280" height="451" alt="image" src="https://github.com/user-attachments/assets/0e339962-e3b7-4a27-b3bf-76238c3168df" />
+<img width="1282" height="587" alt="image" src="https://github.com/user-attachments/assets/fe19c13e-fde6-448d-811d-1aa26191fa7e" />
+<img width="1286" height="560" alt="image" src="https://github.com/user-attachments/assets/e0160ac2-534c-47df-b9fc-b30d17c3e3bb" />
 
 Show your results here
 

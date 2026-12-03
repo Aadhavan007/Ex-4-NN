@@ -179,20 +179,13 @@ print("\nClassification Report:")
 print(classification_report(y_test, y_pred))
 
 
-plt.plot(model.loss_curve_)
-plt.title("MLP Model Loss Convergence")
-plt.xlabel("Number of Iterations")
-plt.ylabel("Training Loss")
-plt.show()
-
 ```
 
 <H3>Output:</H3>
-<img width="1280" height="451" alt="image" src="https://github.com/user-attachments/assets/0e339962-e3b7-4a27-b3bf-76238c3168df" />
-<img width="1282" height="587" alt="image" src="https://github.com/user-attachments/assets/fe19c13e-fde6-448d-811d-1aa26191fa7e" />
-<img width="1286" height="560" alt="image" src="https://github.com/user-attachments/assets/e0160ac2-534c-47df-b9fc-b30d17c3e3bb" />
+<img width="1301" height="717" alt="image" src="https://github.com/user-attachments/assets/726a6636-2cae-4b1e-97ab-cb4eff6cf265" />
+<img width="1292" height="327" alt="image" src="https://github.com/user-attachments/assets/4fc2d333-9ede-4d38-987b-97a4c079de00" />
 
-Show your results here
+
 
 <H3>Result:</H3>
 Thus, MLP is implemented for multi-classification using python.
